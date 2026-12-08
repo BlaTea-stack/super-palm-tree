@@ -1,0 +1,62 @@
+#ifndef STORE_H
+#define STORE_H
+
+#define ID_LEN 16
+#define NAME_LEN 32
+#define LINE_LEN 132
+#define PRICE_NONE (-1)
+#define GIFT_STEP 1000
+#define ACTIVE 1
+#define INACTIVE 0
+
+typedef struct Batch
+{
+    int id;
+    int qty;
+    int cost;
+    struct Batch* next; 
+} Batch;
+typedef struct Product
+{
+    char id[ID_LEN];
+    char name[NAME_LEN];
+    int price;
+    Batch *head;
+    Batch *tail;
+    struct Product* next;
+} Product;
+typedef struct CartItem
+{
+    char pid[ID_LEN];
+    int qty;
+    struct CartItem* next;
+} CartItem;
+typedef struct Cart
+{
+    char cid[ID_LEN];
+    CartItem* items;
+    struct Cart* next;
+} Cart;
+typedef struct Promo
+{
+    int status;
+    char aid[ID_LEN];
+    int n;
+    char bid[ID_LEN];
+    int p;
+} Promo;
+typedef struct Store
+{
+    Product* products;
+    Cart* carts;
+    int revenue;
+    int cogs;
+    int gift_cost;
+    int next_batch_id;
+    Promo promo;
+} Store;
+
+void store_init(Store* store);
+void store_free(Store* store);
+
+#endif
