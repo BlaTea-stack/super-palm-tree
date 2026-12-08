@@ -58,5 +58,7 @@ typedef struct Store
 
 void store_init(Store* store);
 void store_free(Store* store);
-
+Product* get_or_create_product(Store* store, const char* id, const char* name);
+void add_batch(Store* store, Product* product, int qty, int cost);
+void cmd_import(Store* store, const char* filename);
 #endif

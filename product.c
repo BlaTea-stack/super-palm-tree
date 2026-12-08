@@ -1,6 +1,7 @@
 #include "store.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 void store_init(Store* store)
 {
     store->products = NULL;
@@ -52,4 +53,49 @@ void store_free(Store* store)
     store->gift_cost = 0;
     store->next_batch_id = 1;
     store->promo.status = INACTIVE;
+}
+Product* get_or_create_product(Store* store, const char* id, const char* name)
+{
+    Product* prev = NULL;
+    Product* cur = store->products;
+    while (cur != NULL && strcmp(cur->id, id) < 0)
+    {
+        prev = cur;
+        cur = cur->next;
+    }
+    if (cur != NULL && strcmp(cur->id, id) == 0) // error occurs if cur == NULL and we take cur->id
+        return cur;
+    else
+    {
+        Product* product = (Product*)malloc(sizeof(Product));
+        if (product == NULL)
+            exit(1);
+        strcpy(product->id, id);
+        strcpy(product->name, name);
+        product->price = PRICE_NONE;
+        product->head = NULL;
+        product->tail = NULL;
+        product->next = cur;
+        if (prev == NULL)
+            store->products = product;
+        else
+            prev->next = product;
+        return product;
+    }
+}
+void add_batch(Store* store, Product* product, int qty, int cost)
+{
+    Batch* batch = (Batch*)malloc(sizeof(Batch));
+    if (batch == NULL)
+        exit(1);
+    batch->id = store->next_batch_id;
+    store->next_batch_id++;
+    batch->qty = qty;
+    batch->cost = cost;
+    batch->next = NULL;
+    if (product->tail == NULL)
+        product->head = batch;
+    else
+        product->tail->next = batch;
+    product->tail = batch;
 }
