@@ -33,7 +33,7 @@ void cmd_import(Store* store, const char* filename)
     {
         line[strcspn(line, "\n\r")] = '\0';
         parse_stock_line(line, id, name, &qty, &cost);
-        Product* product = get_or_create_product(store, (const char*)id, (const char*)name);
+        Product* product = get_or_create_product(store, id, name);
         add_batch(store, product, qty, cost);
         count++;
     }

@@ -9,6 +9,8 @@ int main(void)
     char line[LINE_LEN];
     char cmd[LINE_LEN];
     char file[LINE_LEN];
+    char pid[ID_LEN];
+    int price;
     while (fgets(line, sizeof(line), stdin) != NULL)
     {
         line[strcspn(line, "\r\n")] = '\0';
@@ -23,6 +25,16 @@ int main(void)
         {
             sscanf(line, "%*s %127s", file);
             cmd_import(&store, file);
+        }
+        else if (strcmp(cmd, "PRICE") == 0)
+        {
+            sscanf(line, "%*s %15s %d", pid, &price);
+            cmd_price(&store, pid, price);
+        }
+        else if (strcmp(cmd, "QUERY") == 0)
+        {
+            sscanf(line, "%*s %15s", pid);
+            cmd_query(&store, pid);
         }
     }
     store_free(&store);

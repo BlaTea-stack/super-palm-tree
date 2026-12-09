@@ -99,3 +99,34 @@ void add_batch(Store* store, Product* product, int qty, int cost)
         product->tail->next = batch;
     product->tail = batch;
 }
+Product* find_product(const Store* store, const char* id)
+{
+    Product* cur = store->products;
+    while (cur != NULL && strcmp(cur->id, id) < 0)
+        cur = cur->next;
+    if (cur != NULL && strcmp(cur->id, id) == 0)
+        return cur;
+    return NULL;
+}
+void cmd_price(const Store* store, const char* id, int price)
+{
+    Product* product = find_product(store, id);
+    if (product != NULL)
+    {
+        product->price = price;
+        printf("OK PRICE %s %d\n", product->id, price);
+    }
+    else
+        printf("ERR NO_PRODUCT\n");
+}
+int product_stock(const Product* product)
+{
+    int total = 0;
+    Batch* cur = product->head;
+    while (cur != NULL)
+    {
+        total += cur->qty;
+        cur = cur->next;
+    }
+    return total;
+}
