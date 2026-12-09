@@ -70,4 +70,5 @@ void cmd_report(const Store* store);
 Cart* find_cart(const Store* store, const char* id);
 void cmd_cart(Store* store, const char* id);
 void cmd_add(Store* store, const char* cid, const char* pid, int qty);
+void cmd_promo(Store* store, const char* a, int n, const char* b, int p);
 #endif

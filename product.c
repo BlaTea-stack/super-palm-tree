@@ -11,6 +11,8 @@ void store_init(Store* store)
     store->gift_cost = 0;
     store->next_batch_id = 1;
     store->promo.status = INACTIVE;
+    store->promo.aid[0] = '\0';
+    store->promo.bid[0] = '\0';
 }
 void store_free(Store* store)
 {
@@ -140,4 +142,13 @@ int product_value(const Product* product)
         cur = cur->next;
     }
     return value;
+}
+void cmd_promo(Store* store, const char* a, int n, const char* b, int p)
+{
+    store->promo.status = ACTIVE;
+    strcpy(store->promo.aid, a);
+    store->promo.n = n;
+    strcpy(store->promo.bid, b);
+    store->promo.p = p;
+    printf("OK PROMO\n");
 }

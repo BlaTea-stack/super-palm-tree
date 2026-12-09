@@ -13,6 +13,9 @@ int main(void)
     int price;
     char cid[ID_LEN];
     int qty;
+    char a[ID_LEN];
+    char b[ID_LEN];
+    int n, p;
     while (fgets(line, sizeof(line), stdin) != NULL)
     {
         line[strcspn(line, "\r\n")] = '\0';
@@ -49,6 +52,11 @@ int main(void)
         {
             sscanf(line, "%*s %15s %15s %d", cid, pid, &qty);
             cmd_add(&store, cid, pid, qty);
+        }
+        else if (strcmp(cmd, "PROMO") == 0)
+        {
+            sscanf(line, "%*s %15s %d %15s %d", a, &n, b, &p);
+            cmd_promo(&store, a, n, b, p);
         }
     }
     store_free(&store);
