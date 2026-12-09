@@ -27,13 +27,13 @@ typedef struct Product
 } Product;
 typedef struct CartItem
 {
-    char pid[ID_LEN];
+    char id[ID_LEN];
     int qty;
     struct CartItem* next;
 } CartItem;
 typedef struct Cart
 {
-    char cid[ID_LEN];
+    char id[ID_LEN];
     CartItem* items;
     struct Cart* next;
 } Cart;
@@ -65,4 +65,9 @@ Product* find_product(const Store* store, const char* id);
 void cmd_price(const Store* store, const char* id, int price);
 void cmd_query(const Store* store, const char* id);
 int product_stock(const Product* product);
+int product_value(const Product* product);
+void cmd_report(const Store* store);
+Cart* find_cart(const Store* store, const char* id);
+void cmd_cart(Store* store, const char* id);
+void cmd_add(Store* store, const char* cid, const char* pid, int qty);
 #endif

@@ -130,3 +130,14 @@ int product_stock(const Product* product)
     }
     return total;
 }
+int product_value(const Product* product)
+{
+    int value = 0;
+    Batch* cur = product->head;
+    while (cur != NULL)
+    {
+        value += cur->cost * cur->qty;
+        cur = cur->next;
+    }
+    return value;
+}
