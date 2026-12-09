@@ -58,6 +58,11 @@ int main(void)
             sscanf(line, "%*s %15s %d %15s %d", a, &n, b, &p);
             cmd_promo(&store, a, n, b, p);
         }
+        else if (strcmp(cmd, "CHECKOUT") == 0)
+        {
+            sscanf(line, "%*s %15s", cid);
+            cmd_checkout(&store, cid);
+        }
     }
     store_free(&store);
     return 0;

@@ -73,3 +73,28 @@ void cmd_add(Store* store, const char* cid, const char* pid, int qty)
     printf("OK ADD %s %s %d\n", cid, pid, qty);
     return;
 }
+void cart_close(Store* store, const char* id)
+{
+    Cart* c_prev = NULL;
+    Cart* c_cur = store->carts;
+    while (c_cur != NULL && strcmp(c_cur->id, id) != 0)
+    {
+        c_prev = c_cur;
+        c_cur = c_cur->next;
+    }
+    if (c_cur == NULL)
+        return;
+    CartItem* prev = NULL;
+    CartItem* cur = c_cur->items;
+    while (cur != NULL)
+    {
+        prev = cur;
+        cur = cur->next;
+        free(prev);
+    }
+    if (c_prev == NULL)
+        store->carts = c_cur->next;
+    else
+        c_prev->next = c_cur->next;
+    free(c_cur);
+}

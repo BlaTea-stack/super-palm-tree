@@ -152,3 +152,23 @@ void cmd_promo(Store* store, const char* a, int n, const char* b, int p)
     store->promo.p = p;
     printf("OK PROMO\n");
 }
+int take_fifo(Product* product, int qty)
+{
+    int cost = 0;
+    while (qty > 0 && product->head != NULL)
+    {
+        Batch* batch = product->head;
+        int taken = (qty < batch->qty) ? qty : batch->qty;
+        cost += taken * batch->cost;
+        batch->qty -= taken;
+        qty -= taken;
+        if (batch->qty == 0)
+        {
+            product->head = batch->next;
+            if (product->head == NULL)
+                product->tail = NULL;
+            free(batch);
+        }
+    }
+    return cost;
+}
