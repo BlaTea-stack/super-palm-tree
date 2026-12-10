@@ -74,4 +74,7 @@ void cmd_promo(Store* store, const char* a, int n, const char* b, int p);
 void cmd_checkout(Store* store, const char* cid);
 void cart_close(Store* store, const char* id);
 int take_fifo(Product* product, int qty);
+void cmd_save(const Store* store, const char* filename);
+void cmd_load(Store* store, const char* filename);
+void append_batch(Product* product, int id, int qty, int cost);
 #endif

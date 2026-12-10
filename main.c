@@ -63,6 +63,16 @@ int main(void)
             sscanf(line, "%*s %15s", cid);
             cmd_checkout(&store, cid);
         }
+        else if (strcmp(cmd, "SAVE") == 0)
+        {
+            sscanf(line, "%*s %127s", file);
+            cmd_save(&store, file);
+        }
+        else if (strcmp(cmd, "LOAD") == 0)
+        {
+            sscanf(line, "%*s %127s", file);
+            cmd_load(&store, file);
+        }
     }
     store_free(&store);
     return 0;

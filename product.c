@@ -55,6 +55,8 @@ void store_free(Store* store)
     store->gift_cost = 0;
     store->next_batch_id = 1;
     store->promo.status = INACTIVE;
+    store->promo.aid[0] = '\0';
+    store->promo.bid[0] = '\0';
 }
 Product* get_or_create_product(Store* store, const char* id, const char* name)
 {
@@ -85,13 +87,12 @@ Product* get_or_create_product(Store* store, const char* id, const char* name)
         return product;
     }
 }
-void add_batch(Store* store, Product* product, int qty, int cost)
+void append_batch(Product* product, int id, int qty, int cost)
 {
     Batch* batch = (Batch*)malloc(sizeof(Batch));
     if (batch == NULL)
         exit(1);
-    batch->id = store->next_batch_id;
-    store->next_batch_id++;
+    batch->id = id;
     batch->qty = qty;
     batch->cost = cost;
     batch->next = NULL;
@@ -100,6 +101,11 @@ void add_batch(Store* store, Product* product, int qty, int cost)
     else
         product->tail->next = batch;
     product->tail = batch;
+}
+void add_batch(Store* store, Product* product, int qty, int cost)
+{
+    append_batch(product, store->next_batch_id, qty, cost);
+    store->next_batch_id++;
 }
 Product* find_product(const Store* store, const char* id)
 {
